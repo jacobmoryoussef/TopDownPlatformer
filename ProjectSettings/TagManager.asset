@@ -49,6 +49,9 @@ TagManager:
   - name: Trees
     uniqueID: 2985416083
     locked: 0
+  - name: Platforms
+    uniqueID: 3133044435
+    locked: 0
   - name: Player
     uniqueID: 1827125571
     locked: 0

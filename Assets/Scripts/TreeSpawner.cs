@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using Unity.VisualScripting;
+using System.Net;
 
 public class TreeSpawner : MonoBehaviour
 {
@@ -18,6 +19,7 @@ public class TreeSpawner : MonoBehaviour
     [SerializeField] float riverRight;
     [SerializeField] int totalTrees;
     [SerializeField] float spawnDistance;
+    [SerializeField] float playerSpawnDistance;
     [SerializeField] float minSize;
     [SerializeField] float maxSize;
 
@@ -28,6 +30,7 @@ public class TreeSpawner : MonoBehaviour
     void Start()
     {
 
+        int attempts = 0;
         SetScreenRanges();
 
         while (Trees.Count < totalTrees)
@@ -41,8 +44,16 @@ public class TreeSpawner : MonoBehaviour
             else
                 prefabVariant = Tree2;
 
-                SpawnTree(prefabVariant);
-        
+            SpawnTree(prefabVariant);
+            attempts++;
+            if (attempts > 100)
+            {
+
+                Debug.LogError("Too many attempts to spawn trees");
+                return;
+            
+            }
+            
         }
 
     }
@@ -51,6 +62,8 @@ public class TreeSpawner : MonoBehaviour
     {
 
         SetScreenRanges();
+
+
 
     }
 
@@ -78,7 +91,7 @@ public class TreeSpawner : MonoBehaviour
         Vector2 Position = new Vector2(x,
                                   Random.Range(bottomLeft.y, topRight.y));
 
-        if (Vector2.Distance(playerScript.PlayerSpawnPoint, Position) < 7)
+        if (Vector2.Distance(playerScript.PlayerSpawnPoint, Position) < playerSpawnDistance)
         {
 
             Debug.Log(Vector2.Distance(playerScript.PlayerSpawnPoint, Position));
@@ -94,13 +107,15 @@ public class TreeSpawner : MonoBehaviour
 
         }
 
-       GameObject tree = Instantiate(prefabVariant, Position, Quaternion.identity);
+        GameObject tree = Instantiate(prefabVariant, Position, Quaternion.identity);
        tree.transform.parent = parentObject;
        Trees.Add(tree);
 
        tree.transform.localScale = tree.transform.localScale * Random.Range(minSize, maxSize);
+       SpriteRenderer sp = tree.GetComponent<SpriteRenderer>();
+       sp.sortingOrder = Mathf.RoundToInt(-tree.transform.position.y * 100);
 
-       parentObject.gameObject.name = $"Trees ({Trees.Count})";
+        parentObject.gameObject.name = $"Trees ({Trees.Count})";
     
     }
 
