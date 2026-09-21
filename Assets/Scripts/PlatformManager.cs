@@ -60,6 +60,7 @@ public class PlatformManager : MonoBehaviour
 
         GameObject Platform = Instantiate(PlatformPrefab, PlatformPosition, Quaternion.identity);
         SpriteRenderer sr = Platform.GetComponent<SpriteRenderer>();
+        Platform.transform.SetParent(this.transform);
 
         PlatformList.Add(Platform);
 
@@ -74,7 +75,6 @@ public class PlatformManager : MonoBehaviour
             sr.sprite = Platform3;
         if (RandomSprite == 4)
             sr.sprite = Platform4;
-
 
     }
 
