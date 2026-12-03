@@ -3,12 +3,24 @@ using UnityEngine;
 public class PlatformScript : MonoBehaviour
 {
 
+    public float timePassed;
+    float Acceleration;
+
     [Header("Adjustments")]
-    [SerializeField] public float PlatformSpeed;
+    [SerializeField] public float PlatformStartSpeed;
     [SerializeField] float DespawnArea;
     [SerializeField] float PlatformSize;
+    [SerializeField] float AccelerationRate;
 
     PlatformManager Manager;
+
+    private void Update()
+    {
+
+        Manager.maxSpeed = PlatformStartSpeed + Acceleration;
+        Acceleration = timePassed / AccelerationRate;
+
+    }
 
     void Start()
     {
@@ -24,7 +36,7 @@ public class PlatformScript : MonoBehaviour
     void FixedUpdate()
     {
 
-        transform.position = transform.position + new Vector3(0, -PlatformSpeed, 0);
+        transform.position = transform.position + new Vector3(0, -PlatformStartSpeed - Acceleration, 0);
 
         if (transform.position.y < DespawnArea)
         {

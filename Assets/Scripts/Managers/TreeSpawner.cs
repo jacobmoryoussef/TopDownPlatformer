@@ -36,6 +36,7 @@ public class TreeSpawner : MonoBehaviour
         spawnTreesInRectangle(bottomLeft, topRight, totalTrees);
 
     }
+
     private void Update()
     {
 
@@ -45,7 +46,7 @@ public class TreeSpawner : MonoBehaviour
 
     void spawnTreesInRectangle(Vector2 bottomLeft, Vector2 topRight, int maxTrees)
     {
-        Debug.Log($"Spawning trees in rectangle: {bottomLeft},{topRight}");
+        //Debug.Log($"Spawning trees in rectangle: {bottomLeft},{topRight}");
         int attempts = 0;
         int spawnedTrees = 0;
 
@@ -59,7 +60,7 @@ public class TreeSpawner : MonoBehaviour
             if (attempts > 100)
             {
 
-                Debug.LogError("Too many attempts to spawn trees");
+                //Debug.LogError("Too many attempts to spawn trees");
                 return;
             
             }
@@ -99,6 +100,7 @@ public class TreeSpawner : MonoBehaviour
         }
     
     }
+
     bool trySpawnTree(Vector2 bottomLeft, Vector2 topRight, GameObject prefabVariant)
     {
         if (tryGetValidPosition(bottomLeft, topRight, out Vector2 Position))
@@ -118,10 +120,11 @@ public class TreeSpawner : MonoBehaviour
         
         }
 
-        Debug.Log($"Invalid position: {Position}");
+        //Debug.Log($"Invalid position: {Position}");
         return false;
 
     }
+
     bool tryGetValidPosition(Vector2 bottomLeft, Vector2 topRight, out Vector2 Position)
     {
     

@@ -4,6 +4,7 @@ using UnityEngine;
 public class PlatformManager : MonoBehaviour
 {
 
+    public float maxSpeed;
     float TimePassed;
     float NextSpawn;
     public List<GameObject> PlatformList;
@@ -21,6 +22,7 @@ public class PlatformManager : MonoBehaviour
     [Header("Adjustments")]
     [SerializeField] float SpawnRangeLeft;
     [SerializeField] float SpawnRangeRight;
+    [SerializeField] float YspawnPositionBuffer;
     [SerializeField] float SpawnRate;
 
 
@@ -46,7 +48,7 @@ public class PlatformManager : MonoBehaviour
         if (TimePassed > NextSpawn)
         {
 
-            SpawnPlatform(new Vector3(Random.Range(SpawnRangeLeft, SpawnRangeRight), Player.transform.position.y + 12f, 0));
+            SpawnPlatform(new Vector3(Random.Range(SpawnRangeLeft, SpawnRangeRight), Player.transform.position.y + YspawnPositionBuffer, 0));
             NextSpawn = TimePassed + SpawnRate;
 
         }
@@ -75,6 +77,8 @@ public class PlatformManager : MonoBehaviour
             sr.sprite = Platform3;
         if (RandomSprite == 4)
             sr.sprite = Platform4;
+
+        PlatformScript.timePassed = TimePassed;
 
     }
 

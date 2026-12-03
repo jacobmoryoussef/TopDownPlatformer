@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -16,8 +17,9 @@ public class Player : MonoBehaviour
     float NOPS;
     public bool OnPlatform;
     public bool InRiver;
-    //Platform adjustment speed
-    float PAS;
+    //Platform speed
+    float platformSpeed;
+    [SerializeField] bool TouchingBorder;
 
     [Header("Managers")]
     [SerializeField] PlatformManager platformManager;
@@ -44,6 +46,8 @@ public class Player : MonoBehaviour
 
     void Update()
     {
+
+        platformSpeed = platformManager.maxSpeed;
 
         if (direction == 1)
             transform.localScale = new Vector3(PlayerSize, PlayerSize, PlayerSize);
@@ -169,19 +173,19 @@ public class Player : MonoBehaviour
 
             }
 
-            BoxCollider.isTrigger = true;
-            yJumpVelocity = yJumpVelocity - JumpGravity;
-
         }
         else
         {
 
             animator.SetBool("IsTouchingGround", true);
-            BoxCollider.isTrigger = false;
         
         }
 
-
+        if (!TouchingBorder)
+            BoxCollider.isTrigger = true;
+        else
+            BoxCollider.isTrigger = false;
+        yJumpVelocity = yJumpVelocity - JumpGravity;
 
         if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.S))
             animator.SetBool("IsWalking", true);
@@ -189,7 +193,7 @@ public class Player : MonoBehaviour
             animator.SetBool("IsWalking", false);
 
         if (OnPlatform)
-            transform.position = transform.position + new Vector3(0, -PAS, 0);
+            transform.position = transform.position + new Vector3(0, -platformSpeed, 0);
 
     }
 
@@ -203,8 +207,11 @@ public class Player : MonoBehaviour
             PlatformScript platformScript = collision.GetComponent<PlatformScript>();
             PAS = platformScript.PlatformSpeed;
         
-        } 
- 
+        }
+
+        if (collision.tag == "Respawn")
+            SceneManager.LoadScene("Game");
+
         if (collision.gameObject.CompareTag("River"))
             InRiver = true;
 
@@ -218,6 +225,17 @@ public class Player : MonoBehaviour
 
         if (collision.gameObject.CompareTag("River"))
             InRiver = false;
+
+        if (collision.tag == "Border")
+            TouchingBorder = false;
+
+    }
+
+    private void OnTriggerStay2D(Collider2D collision)
+    {
+
+        if (collision.tag == "Border")
+            TouchingBorder = true;
 
     }
 
