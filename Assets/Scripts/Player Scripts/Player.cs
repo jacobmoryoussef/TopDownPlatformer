@@ -1,4 +1,4 @@
-using Unity.VisualScripting;
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -17,8 +17,7 @@ public class Player : MonoBehaviour
     float NOPS;
     public bool OnPlatform;
     public bool InRiver;
-    //Platform adjustment speed
-    float PAS;
+    public float PlatformSpeed;
     [SerializeField] bool TouchingBorder;
 
     [Header("Managers")]
@@ -191,7 +190,7 @@ public class Player : MonoBehaviour
             animator.SetBool("IsWalking", false);
 
         if (OnPlatform)
-            transform.position = transform.position + new Vector3(0, -PAS, 0);
+            transform.position = transform.position + new Vector3(0, -PlatformSpeed, 0);
 
     }
 
@@ -203,7 +202,7 @@ public class Player : MonoBehaviour
         
             NOPS++;
             PlatformScript platformScript = collision.GetComponent<PlatformScript>();
-            PAS = platformScript.PlatformStartSpeed;
+            PlatformSpeed = platformScript.Speed;
         
         }
 
@@ -219,7 +218,11 @@ public class Player : MonoBehaviour
     {
 
         if (platformManager.PlatformList.Contains(collision.gameObject))
+        { 
+        
             NOPS--;
+            
+        }
 
         if (collision.gameObject.CompareTag("River"))
             InRiver = false;

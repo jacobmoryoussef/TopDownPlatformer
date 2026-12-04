@@ -4,10 +4,10 @@ public class PlatformScript : MonoBehaviour
 {
 
     public float timePassed;
-    float Acceleration;
+    public float Speed;
 
     [Header("Adjustments")]
-    [SerializeField] public float PlatformStartSpeed;
+    [SerializeField] public float StartSpeed;
     [SerializeField] float DespawnArea;
     [SerializeField] float PlatformSize;
     [SerializeField] float AccelerationRate;
@@ -17,8 +17,7 @@ public class PlatformScript : MonoBehaviour
     private void Update()
     {
 
-        Manager.maxSpeed = PlatformStartSpeed + Acceleration;
-        Acceleration = timePassed / AccelerationRate;
+        Speed = StartSpeed + (timePassed / AccelerationRate);
 
     }
 
@@ -36,7 +35,7 @@ public class PlatformScript : MonoBehaviour
     void FixedUpdate()
     {
 
-        transform.position = transform.position + new Vector3(0, -PlatformStartSpeed - Acceleration, 0);
+        transform.position = transform.position + new Vector3(0, -Speed, 0);
 
         if (transform.position.y < DespawnArea)
         {

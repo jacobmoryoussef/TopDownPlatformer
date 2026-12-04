@@ -105,7 +105,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Platform
   timePassed: 0
-  PlatformStartSpeed: 0.05
+  Speed: 0
+  StartSpeed: 0.1
   DespawnArea: -23
   PlatformSize: 1
-  AccelerationRate: 900
+  AccelerationRate: 800

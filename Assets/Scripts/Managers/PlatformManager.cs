@@ -4,11 +4,11 @@ using UnityEngine;
 public class PlatformManager : MonoBehaviour
 {
 
-    public float maxSpeed;
     float TimePassed;
     float NextSpawn;
     public List<GameObject> PlatformList;
     [SerializeField] GameObject Player;
+    Player playerScript;
 
     [Header("Prefab")]
     [SerializeField] GameObject PlatformPrefab;
@@ -29,6 +29,7 @@ public class PlatformManager : MonoBehaviour
     void Start()
     {
 
+        playerScript = Player.GetComponent<Player>();
         NextSpawn = SpawnRate;
 
         for (int i = -10; i < 15; i = i + 5)
