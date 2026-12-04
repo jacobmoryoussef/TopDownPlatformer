@@ -2187,7 +2187,7 @@ Transform:
   m_GameObject: {fileID: 2017971611}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -11, y: 6, z: 0}
+  m_LocalPosition: {x: -11, y: 9.04, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2681,6 +2681,7 @@ MonoBehaviour:
   GroundY: 0
   OnPlatform: 0
   InRiver: 0
+  PlatformSpeed: 0
   TouchingBorder: 0
   platformManager: {fileID: 1082692325}
   audioManager: {fileID: 1197506878}

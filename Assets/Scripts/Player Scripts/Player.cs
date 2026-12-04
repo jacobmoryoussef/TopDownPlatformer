@@ -93,7 +93,7 @@ public class Player : MonoBehaviour
     private void FixedUpdate()
     {
         
-        if (Input.GetKey(KeyCode.D))
+        if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow))
         { 
         
             transform.position = transform.position + new Vector3(PlayerSpeed, 0, 0);
@@ -104,7 +104,7 @@ public class Player : MonoBehaviour
 
         }
 
-        if (Input.GetKey(KeyCode.A))
+        if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow))
         { 
         
             transform.position = transform.position + new Vector3(-PlayerSpeed, 0, 0);
@@ -115,7 +115,7 @@ public class Player : MonoBehaviour
 
         }
 
-        if (Input.GetKey(KeyCode.W))
+        if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow))
         { 
         
             transform.position = transform.position + new Vector3(0, PlayerSpeed, 0);
@@ -128,7 +128,7 @@ public class Player : MonoBehaviour
 
         }
 
-        if (Input.GetKey(KeyCode.S))
+        if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow))
         { 
         
             transform.position = transform.position + new Vector3(0, -PlayerSpeed, 0);
